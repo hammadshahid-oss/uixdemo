@@ -1,0 +1,121 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Design tokens — semantic, theme-driven (no raw hex in components)
+   Light = default (Banking-light surfaces + fintech gold/purple brand)
+   Dark  = secondary (Fintech/Crypto palette from ui-ux-pro-max color domain)
+   Stored as "R G B" triples so Tailwind rgb(var(--x) / <alpha>) works.
+   ============================================================ */
+:root {
+  --bg: 248 250 252;
+  --surface: 255 255 255;
+  --surface-2: 241 245 249;
+  --fg: 2 6 23;
+  --fg-muted: 71 85 105; /* slate-600 — 7:1 on bg, AA for small text */
+  --border: 226 232 240;
+  --primary: 245 158 11; /* gold #F59E0B */
+  --primary-strong: 180 83 9; /* gold text on light — #B45309, ~5:1 */
+  --on-primary: 15 23 42; /* near-black text on gold fills */
+  --accent: 139 92 246; /* purple #8B5CF6 */
+  --accent-strong: 124 58 237; /* purple text on light — #7C3AED, AA */
+  --on-accent: 255 255 255;
+  --success: 21 128 61; /* green-700 #15803D — ~4.8:1 on white for small text (AA) */
+  --danger: 185 28 28; /* red-700 #B91C1C — ~5.9:1 on white (AA) */
+  --ring: 124 58 237;
+  color-scheme: light;
+}
+
+.dark {
+  --bg: 15 23 42; /* #0F172A */
+  --surface: 34 39 53; /* #222735 */
+  --surface-2: 39 47 66; /* #272F42 */
+  --fg: 248 250 252; /* #F8FAFC */
+  --fg-muted: 148 163 184; /* #94A3B8 — 4.7:1 on dark surface */
+  --border: 51 65 85; /* #334155 */
+  --primary: 245 158 11;
+  --primary-strong: 251 191 36; /* #FBBF24 brighter on dark */
+  --on-primary: 15 23 42;
+  --accent: 167 139 250; /* #A78BFA lighter purple for dark contrast */
+  --accent-strong: 167 139 250;
+  --on-accent: 15 23 42;
+  --success: 74 222 128; /* #4ADE80 */
+  --danger: 248 113 113; /* #F87171 */
+  --ring: 167 139 250;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--fg));
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: #fff;
+}
+
+@layer components {
+  .edge {
+    @apply mx-auto w-full max-w-edge px-5 sm:px-8 lg:px-10;
+  }
+
+  /* mono section badge — the "data label" voice from the type system */
+  .label {
+    @apply font-mono text-[11px] uppercase tracking-label text-accent-strong;
+  }
+
+  .tnum {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* shared 3px focus ring (conversion style spec: --focus-ring 3px solid accent) */
+  .focus-ring {
+    @apply outline-none focus-visible:ring-[3px] focus-visible:ring-ring/70 focus-visible:ring-offset-2 focus-visible:ring-offset-bg;
+  }
+
+  /* primary CTA — gold fill, near-black text, flat with subtle hover (Flat Design) */
+  .btn-primary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg bg-primary px-5 py-3 font-sans text-sm font-semibold text-on-primary transition duration-200 hover:bg-primary-strong hover:text-white active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  /* secondary CTA — outline */
+  .btn-secondary {
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-surface px-5 py-3 font-sans text-sm font-semibold text-fg transition duration-200 hover:border-accent hover:text-accent-strong active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-xl2 border border-border bg-surface;
+  }
+
+  /* skeleton shimmer for >300ms loads (ux domain: Loading States) */
+  .skeleton {
+    background: linear-gradient(
+      90deg,
+      rgb(var(--surface-2)) 25%,
+      rgb(var(--border)) 50%,
+      rgb(var(--surface-2)) 75%
+    );
+    background-size: 200% 100%;
+    @apply animate-shimmer rounded-md;
+  }
+}
+
+/* Respect reduced motion globally (ux + accessibility requirement) */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
